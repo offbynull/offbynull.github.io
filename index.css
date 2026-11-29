@@ -40,6 +40,12 @@
   margin-bottom: 1em;
 }
 
+.posts ul li span.date {
+    color: #a9b1ba;
+    display: block;
+    font-size: 0.85em;
+}
+
 .posts:not(.all) li:nth-child(n+4):not(.toggle) {
     display: none;
 }
@@ -60,6 +66,11 @@
     margin-bottom: 0em;
     margin-left: 10px;
     margin-right: 10px;
+  }
+
+  .posts ul li span.date {
+    display: inline;
+    font-size: 1em;
   }
 
   .nav .item {
