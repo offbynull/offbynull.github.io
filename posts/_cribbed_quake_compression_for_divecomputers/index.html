@@ -9,7 +9,6 @@
         <link rel="stylesheet" href="../../index.css">
         <link rel="stylesheet" href="../post.css">
         <script src="../post.js" defer></script>  <!-- Updates title tag with posts title -->
->
     </head>
     
     <body>
@@ -24,54 +23,116 @@
                     <div class="post-date">MONTH DAY, YEAR</div>
                     <!-- NOTE: Use full month above, note abbreviation (e.g., September 20, 2026) -->
 
-                    https://mail.google.com/mail/u/0/#inbox/FMfcgxccWWlnfQWcrJcTNhffLGHrjNnC
-                     
-                    <p>Opening paragraph.</p>
-                    <h2>Section 1</h2>
-                    <p>Content goes here.</p>
-                    <h2>Section 2</h2>
-                    <p>More content.</p>
+                    <p>Around 15 years ago, I was working on a small team developing <a href="https://en.wikipedia.org/wiki/Dive_computer">dive computers</a> for <a href="https://en.wikipedia.org/wiki/Technical_diving">tech diving</a>. One of my ideas just before leaving the company was to update the firmware to compress the device's stored sensor readings, colloquially referred to as dive logs. The algorithm I proposed was what I thought at the time was Quake's delta compression algorithm (more on this misappropriation later):</p>
 
-<div class="email">
-    <p>
-        <strong>From:</strong> Kasra F &lt;offbynull@gmail.com&gt;<br>
-        <strong>To:</strong> Tyler Coen &lt;TCoen@shearwaterresearch.com&gt;<br>
-        <strong>Date:</strong> Wed, 09 Jan 2013 19:02:29 -0800<br>
-        <strong>Subject:</strong> Re: Log Compression
-    </p>
+                    <code>RLE(previous_snapshot XOR next_snapshot)</code>
 
-    <p>Hi Tyler,</p>
 
-    <p>I'm very happy to hear that :-)</p>
+                    TODO: EXPLAIN HOW XORING THE SAME DATA = ALL ZEROS.
+                    TODO: EXPLAIN HOW XORING MOSTLY THE SAME DATA = MOSTLY ZEROS.
+                    TODO: EXPLAIN HOW A XOR B = C and C XOR B = A
+                    TODO: EXPLAIN MORE AND SHOW DIAGRAMS.
 
-    <p>Please give my best to Bruce, Lynn, and the rest of the gang.</p>
+                    <p>The algorithm fit well for a few reasons. The first was that it was effective. For each dive that the user did, the computer would snapshot and persist sensor data every 10 seconds. That sensor data rarely changed between snapshots. XORing the past snapshot against the current snapshot would often produce a contiguous stretch of zeros, which you could then run-length encode to compress the data.</p>
 
-    <p>On 1/9/2013 12:54 PM, Tyler Coen wrote:</p>
+                    <p>The second reason was its simplicity. Because tech diving is an inherently dangerous activity, the firmware hosting  compression algorithm adopted code safety practices from the automotive industry: <a href="https://en.wikipedia.org/wiki/MISRA_C">MISRA C</a>. The standard restricted a lot of features that would likely be required for more advanced algorithms: dynamic memory allocation, pointer arithmetic, unsafe casting, unstructured flow control, etc.</p>
 
-    <blockquote>
-        <p>Hi Kasra,</p>
+                    <p>The third reason was that it was fast. The device used an extremely slow ARM CPU, and so there wasn't a ton of computing horsepower to spare. Even with that extremely slow CPU, XORing 16-bytes against another 16-bytes was fast, as was counting a run of zeros.</p>
 
-        <p>I hope all is going well with you.</p>
+                    <figure>
+                        <table border="1" cellpadding="6" cellspacing="0">
+                            <thead>
+                                <tr>
+                                <th>Byte</th>
+                                <th>Field</th>
+                                <th>Decoding</th>
+                                <th>Units</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0-1</td><td>Depth</td><td>UINT16 / 10</td><td>m/ft</td></tr>
+                                <tr><td>2-3</td><td>Next stop depth</td><td>UINT16</td><td>m/ft</td></tr>
+                                <tr><td>4-5</td><td>Time to surface</td><td>UINT16</td><td>min</td></tr>
+                                <tr><td>6</td><td>Average PPO2</td><td>UINT8 / 100</td><td>atm</td></tr>
+                                <tr><td>7</td><td>Oxygen</td><td>UINT8</td><td>%</td></tr>
+                                <tr><td>8</td><td>Helium</td><td>UINT8</td><td>%</td></tr>
+                                <tr>
+                                <td>9</td><td>NDL/stop time</td>
+                                <td>UINT8<br>Stop depth = 0: NDL<br>Otherwise: stop duration</td>
+                                <td>min</td>
+                                </tr>
+                                <tr><td>10</td><td>Battery voltage</td><td>(UINT8 + 255) / 100</td><td>V</td></tr>
+                                <tr><td rowspan="7">11</td><td>Status flags</td><td>UINT8 bitmask</td><td>—</td></tr>
+                                <tr><td>Gas switch</td><td>Bit 0: (x &amp; 0x01) != 0</td><td>Bool</td></tr>
+                                <tr><td>External PPO2</td><td>Bit 1: (x &amp; 0x02) != 0</td><td>Bool</td></tr>
+                                <tr><td>Setpoint type</td><td>Bit 2: (x &amp; 0x04) &gt;&gt; 2</td><td>0/1</td></tr>
+                                <tr><td>Circuit switch</td><td>Bit 3: (x &amp; 0x08) &gt;&gt; 3</td><td>0/1</td></tr>
+                                <tr><td>Circuit mode</td><td>Bit 4: (x &amp; 0x10) &gt;&gt; 4</td><td>0/1</td></tr>
+                                <tr><td>Ignored</td><td>Bits 5-7</td><td>—</td></tr>
+                                <tr><td>12</td><td>Sensor 1</td><td>UINT8</td><td>mV</td></tr>
+                                <tr><td>13</td><td>Temperature</td><td>UINT8</td><td>°C/°F</td></tr>
+                                <tr><td>14</td><td>Sensor 2</td><td>UINT8</td><td>mV</td></tr>
+                                <tr><td>15</td><td>Sensor 3</td><td>UINT8</td><td>mV</td></tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                <td colspan="4">
+                                    Snapshot size: 16 bytes<br>
+                                    Sampling interval: 10 seconds<br>
+                                    Byte order: Big-endian<br>
+                                    Header byte 08: Metric (0), imperial (1)
+                                </td>
+                                </tr>
+                            </tfoot>
+                        </table>
 
-        <p>Just letting you know we released the compressed log transfers a little while back. It works great and makes for a considerable improvement. We implemented it exactly as you described. Just thought you might be interested to know.</p>
+                        <!-- Source: <a href="https://sourceforge.net/p/jdivelog/code/HEAD/tree/trunk/JDiveLog/src/net/sf/jdivelog/ci/sri/format/">JDiveLog</a>. -->
 
-        <p>Best regards,</p>
+                        <figcaption>Sensor snapshot</figcaption>
+                    </figure>
+                    
+                    I had left the company by the time the algorithm was implemented, but the electrical engineer (who was also my manager) was kind enough to send me an email letting me know how it turned out.
 
-        <p>
-            <strong>Tyler Coen</strong><br>
-            Electronics Engineer
-        </p>
+                    <figure>
+                        <blockquote>
+                            <p>
+                                <strong>From:</strong> Tyler C*** &lt;T***@s***.com&gt;<br>
+                                <strong>To:</strong> Kasra F &lt;o***@g***.com&gt;<br>
+                                <strong>Date:</strong> January 9, 2013, 12:54 PM<br>
+                                <strong>Subject:</strong> Log Compression
+                            </p>
 
-        <p>
-            <strong><a href="http://www.shearwaterresearch.com/">SHEARWATER RESEARCH INC.</a></strong><br>
-            Tel: 604-669-9958 | Fax: 604-681-4982
-        </p>
+                            <p>Hi Kasra,</p>
 
-        <p><em>This email and any attachments to it may be confidential and are intended solely for the use of the individual to whom it is addressed. If you are not the intended recipient of this email, you must neither take any action based upon its contents, nor copy or show it to anyone.</em></p>
+                            <p>I hope all is going well with you.</p>
 
-        <p><em>Please contact the sender if you believe you have received this email in error.</em></p>
-    </blockquote>
-</div>
+                            <p>Just letting you know we released the compressed log transfers a little while back. It works great and makes for a considerable improvement. We implemented it exactly as you described. Just thought you might be interested to know.</p>
+
+                            <p>Best regards,</p>
+
+                            <p>
+                                <strong>Tyler C***</strong><br>
+                                Electronics Engineer
+                            </p>
+
+                            <hr>
+
+                            <p>
+                                <strong>From:</strong> Kasra F &lt;o***@g***.com&gt;<br>
+                                <strong>To:</strong> Tyler C*** &lt;T***@s***.com&gt;<br>
+                                <strong>Date:</strong> January 9, 2013, 7:02:29 PM (-0800)<br>
+                                <strong>Subject:</strong> Re: Log Compression
+                            </p>
+
+                            <p>Hi Tyler,</p>
+
+                            <p>I'm very happy to hear that :-)</p>
+
+                            <p>Please give my best to Bruce, Lynn, and the rest of the gang.</p>
+                        </blockquote>
+
+                        <figcaption>Email correspondence</figcaption>
+                    </figure>
                 </div>
             </div>
         </div>
