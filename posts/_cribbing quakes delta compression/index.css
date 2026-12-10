@@ -1,0 +1,36 @@
+div.bitset-table {
+    display: flex;
+    justify-content: center;
+}
+
+div.bitset-table figure{
+    width: fit-content;
+}
+
+div.bitset-table figure table {
+    table-layout: auto;
+    width: auto;
+    margin: 0 auto;
+}
+
+div.bitset-table figure table tr td,
+div.bitset-table figure table tr th {
+    text-align: center;
+}
+
+div.bitset-table {
+    display: flex;
+    justify-content: center;
+}
+
+div.block-diagram figure table {
+    table-layout: auto;
+    border: 1px solid;
+    border-spacing: 0;
+}
+
+div.block-diagram figure table tr td,
+div.block-diagram figure table tr th {
+    padding: 6px;
+    border: 1px solid;
+}

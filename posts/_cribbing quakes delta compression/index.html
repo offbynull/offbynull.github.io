@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <link rel="icon" href="../../favicon.ico" />
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>offbynull</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2.1.1/out/dark.css">
+        <link rel="stylesheet" href="../../index.css">
+        <link rel="stylesheet" href="../post.css">
+        <link rel="stylesheet" href="index.css">
+        <script src="../post.js" defer></script>  <!-- Updates title tag with posts title -->
+    </head>
+    
+    <body>
+        <div id="root">
+            <div class="App">
+                <div class="post-back">
+                    <a href="../../">← back</a>
+                </div>
+                <div class="post">
+                    <h1>Things I've tried: Cribbing Quake's delta compression</h1>
+                    <!-- NOTE: Use sentence case for title (as opposed to title case) and do not end with period (e.g., My post about stuff) -->
+                    <div class="post-date">MONTH DAY, YEAR</div>
+                    <!-- NOTE: Use full month above, note abbreviation (e.g., September 20, 2026) -->
+
+                    <p>Back in the early 2010s, I was on a small team developing a <a href="https://en.wikipedia.org/w/index.php?title=Dive_computer&oldid=1384383764">dive computer</a> for <a href="https://en.wikipedia.org/w/index.php?title=Technical_diving&oldid=1390661651">technical divers</a>. Rather than using something like USB, our dive computer used Bluetooth to talk with the user's PC. That's how it performed firmware updates and sent out its <a href="https://en.wikipedia.org/w/index.php?title=Dive_log&oldid=1197447882">dive logs</a>.</p>
+                    
+                    <p>Bluetooth connectivity wasn't as solid back then as it is today. There were a whole host of problems. I was regularly helping customers troubleshoot their connectivity issues, from faulty Bluetooth USB dongles to driver hiccups to slow transfer speeds. Just before leaving the company, I proposed a way to speed up dive log downloads. My idea was for our dive computer to compress individual dive log snapshots, one by one as it sent them over the air, using what I thought at the time was Quake's delta compression algorithm.</p>
+
+                    <div class="bitset-table">
+                        <figure>
+                            <code>RLE(previous_snapshot XOR next_snapshot)</code>
+                            <figcaption>Quake's delta compression algorithm (not really - more on this later)</figcaption>
+                        </figure>
+                    </div>
+
+                    <p>The algorithm chains two simple operations: <a href="https://en.wikipedia.org/w/index.php?title=Bitwise_operation&oldid=1385057396#XOR">bitwise XOR</a> and <a href="https://en.wikipedia.org/w/index.php?title=Run-length_encoding&oldid=1342967582">run-length encoding</a>.</p>
+
+                    <p>XOR has two interesting properties. The first is that it's reversible. Imagine XORing two inputs, A and B. If you were to take the result and XOR it again with B, the output would be A. Likewise, if you were to XOR it again with A, the output would be B.</p>
+
+                    <div class="bitset-table">
+                        <figure>
+                            <table>
+                                <tr>
+                                    <th>A</th>
+                                    <th>B</th>
+                                    <th>A XOR B</th>
+                                    <th>(A XOR B) XOR A = B</th>
+                                    <th>(A XOR B) XOR B = A</th>
+                                </tr>
+                                <tr>
+                                    <td style="color:blue">0</td>
+                                    <td style="color:green">0</td>
+                                    <td>0</td>
+                                    <td style="color:green">0</td>
+                                    <td style="color:blue">0</td>
+                                </tr>
+                                <tr>
+                                    <td style="color:blue">0</td>
+                                    <td style="color:green">1</td>
+                                    <td>1</td>
+                                    <td style="color:green">1</td>
+                                    <td style="color:blue">0</td>
+                                </tr>
+                                <tr>
+                                    <td style="color:blue">1</td>
+                                    <td style="color:green">0</td>
+                                    <td>1</td>
+                                    <td style="color:green">0</td>
+                                    <td style="color:blue">1</td>
+                                </tr>
+                                <tr>
+                                    <td style="color:blue">1</td>
+                                    <td style="color:green">1</td>
+                                    <td>0</td>
+                                    <td style="color:green">1</td>
+                                    <td style="color:blue">1</td>
+                                </tr>
+                            </table>
+                            <figcaption>XOR reversibility</figcaption>
+                        </figure>
+                    </div>
+
+                    <p>The second interesting property is that, if you were to XOR two similar bit vectors together, you would end up with mostly zero bits.</p>
+
+                    <div class="bitset-table">
+                        <figure>
+                            <table>
+                                <tr>
+                                    <th>A</th>
+                                    <td>1110110010101110001</td>
+                                </tr>
+                                <tr>
+                                    <th>B</th>
+                                    <td>1110110000101110101</td>
+                                </tr>
+                                <tr>
+                                    <th>A XOR B</th>
+                                    <td>0000000010000000100</td>
+                                </tr>
+                            </table>
+                            <figcaption>Example of XORing similar data</figcaption>
+                        </figure>
+                    </div>
+
+                    <p>When you have contiguous runs of the same data, as you do with the 0s in the example above, run-length encoding quickly and simply compresses it. It keeps a single copy of the repeating data and attaches a count to it. So, instead of having something like "AppleAppleAppleApple", it'll compress down to 4*"Apple".</p>
+
+                    <p>In the case of the example above, one possible run-length encoding scheme would be to use 4 bits to encode runs of 0s and keep 1s as is. For each encoded run of 0s, the first bit is 0 followed by 3 bits encoding the count. Because a run will never have a count of 0, the encoded count is offset by 1 (e.g., 000 is 1 instead of 0, and 111 is 8 instead of 7).</p>
+
+                    <div class="bitset-table">
+                        <figure>
+                            <code>RLE(0000000010000000100)</code><br>
+                            <code>= [8*0, 1, 7*0, 1, 2*0]</code><br>
+                            <code>= [0111, 1, 0110, 1, 0001]</code>
+                            <figcaption>Example of run-length encoding contiguous zeros</figcaption>
+                        </figure>
+                    </div>
+
+                    <p>Our dive computer logged a snapshot every 10 seconds. Each snapshot was 16 bytes. Because technical diving is slow and methodical, most of the data remained the same between snapshots. When it was time to send the dive logs over to the user's PC, the algorithm would be applied. Each snapshot would be XOR'd against the previous snapshot, resulting in long runs of zeros. Those runs would then be compressed using run-length encoding.</p>
+
+                    <p>Once a compressed snapshot arrived on the PC, the process would be reversed. The block would be decompressed and XOR'd against the previous snapshot to reconstruct the current snapshot.</p>
+
+                    <div class="block-diagram">
+                        <figure>
+                            <table>
+                                <thead>
+                                    <tr><th>Byte</th><th>Field</th><th>Decoding</th><th>Units</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>0-1</td><td>Depth</td><td>UINT16 / 10</td><td>m/ft</td></tr>
+                                    <tr><td>2-3</td><td>Next stop depth</td><td>UINT16</td><td>m/ft</td></tr>
+                                    <tr><td>4-5</td><td>Time to surface</td><td>UINT16</td><td>min</td></tr>
+                                    <tr><td>6</td><td>Average PPO2</td><td>UINT8 / 100</td><td>atm</td></tr>
+                                    <tr><td>7</td><td>Oxygen</td><td>UINT8</td><td>%</td></tr>
+                                    <tr><td>8</td><td>Helium</td><td>UINT8</td><td>%</td></tr>
+                                    <tr>
+                                    <td>9</td><td>NDL/stop time</td>
+                                    <td>UINT8<br>Stop depth = 0: NDL<br>Otherwise: stop duration</td>
+                                    <td>min</td>
+                                    </tr>
+                                    <tr><td>10</td><td>Battery voltage</td><td>(UINT8 + 255) / 100</td><td>V</td></tr>
+                                    <tr><td rowspan="7">11</td><td>Status flags</td><td>UINT8 bitmask</td><td>—</td></tr>
+                                    <tr><td>Gas switch</td><td>Bit 0: (x &amp; 0x01) != 0</td><td>Bool</td></tr>
+                                    <tr><td>External PPO2</td><td>Bit 1: (x &amp; 0x02) != 0</td><td>Bool</td></tr>
+                                    <tr><td>Setpoint type</td><td>Bit 2: (x &amp; 0x04) &gt;&gt; 2</td><td>0/1</td></tr>
+                                    <tr><td>Circuit switch</td><td>Bit 3: (x &amp; 0x08) &gt;&gt; 3</td><td>0/1</td></tr>
+                                    <tr><td>Circuit mode</td><td>Bit 4: (x &amp; 0x10) &gt;&gt; 4</td><td>0/1</td></tr>
+                                    <tr><td>Ignored</td><td>Bits 5-7</td><td>—</td></tr>
+                                    <tr><td>12</td><td>Sensor 1</td><td>UINT8</td><td>mV</td></tr>
+                                    <tr><td>13</td><td>Temperature</td><td>UINT8</td><td>°C/°F</td></tr>
+                                    <tr><td>14</td><td>Sensor 2</td><td>UINT8</td><td>mV</td></tr>
+                                    <tr><td>15</td><td>Sensor 3</td><td>UINT8</td><td>mV</td></tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                    <td colspan="4">
+                                        Snapshot size: 16 bytes<br>
+                                        Sampling interval: 10 seconds<br>
+                                        Byte order: Big-endian<br>
+                                        Header byte 08: Metric (0), imperial (1)
+                                    </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+
+                            <!-- Source: <a href="https://sourceforge.net/p/jdivelog/code/HEAD/tree/trunk/JDiveLog/src/net/sf/jdivelog/ci/sri/format/">JDiveLog</a>. -->
+
+                            <figcaption>Layout of dive log snapshot</figcaption>
+                        </figure>
+                    </div>
+
+                    <p>The algorithm was a good fit for a couple of reasons. First, it was simple. Technical diving is a dangerous activity, and so our firmware followed a software safety standard from the automotive industry (<a href="https://en.wikipedia.org/w/index.php?title=MISRA_C&oldid=1379430837">MISRA C</a>). The standard restricted a lot of C language features that were likely to be used by more advanced algorithms: dynamic memory allocation, pointer arithmetic, unsafe casting, unstructured flow control, etc.</p>
+
+                    <p>Second, it was fast. Our dive computer used an extremely affordable ARM SoC, and so there wasn't a ton of computing power or memory to spare. Even with that chip, XORing two neighboring 16 byte blocks was cheap, as was run-length encoding the result.</p>
+
+                    <p>I'd already left the company by the time the algorithm was implemented, but our electrical engineer (who was also my manager) was kind enough to send me an email letting me know how it all turned out.</p>
+
+                    <figure>
+                        <blockquote>
+                            <p>
+                                <strong>From:</strong> Tyler C*** &lt;T***@s***.com&gt;<br>
+                                <strong>To:</strong> Kasra F &lt;o***@g***.com&gt;<br>
+                                <strong>Date:</strong> January 9, 2013, 12:54 PM<br>
+                                <strong>Subject:</strong> Log Compression
+                            </p>
+
+                            <p>Hi Kasra,</p>
+
+                            <p>I hope all is going well with you.</p>
+
+                            <p>Just letting you know we released the compressed log transfers a little while back. It works great and makes for a considerable improvement. We implemented it exactly as you described. Just thought you might be interested to know.</p>
+
+                            <p>Best regards,</p>
+
+                            <p>
+                                <strong>Tyler C***</strong><br>
+                                Electronics Engineer
+                            </p>
+
+                            <hr>
+
+                            <p>
+                                <strong>From:</strong> Kasra F &lt;o***@g***.com&gt;<br>
+                                <strong>To:</strong> Tyler C*** &lt;T***@s***.com&gt;<br>
+                                <strong>Date:</strong> January 9, 2013, 7:02:29 PM (-0800)<br>
+                                <strong>Subject:</strong> Re: Log Compression
+                            </p>
+
+                            <p>Hi Tyler,</p>
+
+                            <p>I'm very happy to hear that :-)</p>
+
+                            <p>Please give my best to Bruce, Lynn, and the rest of the gang.</p>
+                        </blockquote>
+
+                        <figcaption>Email correspondence</figcaption>
+                    </figure>
+
+                    <p>As for where the algorithm came from, I originally stumbled across it in an Internet chatroom. Someone had brought it up and mentioned that it was Quake's way of compressing world state snapshots. I never bothered looking through Quake's open-source code to see if that was actually the case.</p>
+
+                    <p>Fast forward to last month. I asked AI to find out whether the algorithm did in fact originate from Quake.</p>
+
+                    <figure>
+                        <blockquote>
+                            <p>I found an almost exact match to your description. In a <strong><a href="https://web.archive.org/web/20210910151323/https://forums.unknownworlds.com/discussion/111150/packet-compression">September 2010 Unknown Worlds forum post</a></strong>, a developer describes the supposed Quake III networking model:</p>
+
+                            <ol>
+                                <li>Serialize the world state into a bit vector.</li>
+                                <li>XOR it against the last successfully received state.</li>
+                                <li>Produce lots of zeros where bits haven't changed.</li>
+                                <li>Run-length encode those zeros.</li>
+                                <li>Transmit the compressed difference.</li>
+                            </ol>
+
+                            <p>This explanation appears to <strong>misattribute the technique to Quake III</strong>. Its actual implementation uses field-level delta compression and Huffman coding, with XOR used for packet obfuscation. Original Quake also used zero-run RLE for potentially visible set (PVS) data, but without XORing successive packets.</p>
+                        </blockquote>
+                        <figcaption>AI search of misattribution</figcaption>
+                    </figure>
+
+                    <p>It turned out that the algorithm had nothing to do with Quake. AI did, however, find several other games and game engines that implemented the algorithm, as well as a <a href="https://gamedev.net/forums/topic/309317-server-sending-map-to-client/2974045/#post-2974045">forum post from 2005</a> recommending it.</p>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
