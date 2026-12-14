@@ -16,17 +16,17 @@
         <div id="root">
             <div class="App">
                 <div class="post-back">
-                    <a href="../../">← back</a>
+                    <a href="javascript:history.back()">← back</a>
                 </div>
                 <div class="post">
-                    <h1>Things I've tried: Cribbing Quake's delta compression</h1>
+                    <h1>Things I've tried: Cribbing Quake's delta compression (not really)</h1>
                     <!-- NOTE: Use sentence case for title (as opposed to title case) and do not end with period (e.g., My post about stuff) -->
-                    <div class="post-date">MONTH DAY, YEAR</div>
+                    <div class="post-date">December 15, 2026</div>
                     <!-- NOTE: Use full month above, note abbreviation (e.g., September 20, 2026) -->
 
-                    <p>Back in the early 2010s, I was on a small team developing a <a href="https://en.wikipedia.org/w/index.php?title=Dive_computer&oldid=1384383764">dive computer</a> for <a href="https://en.wikipedia.org/w/index.php?title=Technical_diving&oldid=1390661651">technical divers</a>. Rather than using something like USB, our dive computer used Bluetooth to talk with the user's PC. That's how it performed firmware updates and sent out its <a href="https://en.wikipedia.org/w/index.php?title=Dive_log&oldid=1197447882">dive logs</a>.</p>
+                    <p>Back in the early 2010s, I was on a small team developing a <a href="https://en.wikipedia.org/w/index.php?title=Dive_computer&oldid=1384383764">dive computer</a> for <a href="https://en.wikipedia.org/w/index.php?title=Technical_diving&oldid=1390661651">technical divers</a>. For reasons that I don't quite recall, our dive computer was using Bluetooth for connectivity as opposed to something like USB or a proprietary connector. One of the problems with Bluetooth back then was its reliability. In most cases it would work just fine, but there were also more than a few cases where it would flake out. I was regularly on the phone with our customers trying to troubleshoot their connectivity issues, from failing to establish a connection, to firmware updates and <a href="https://en.wikipedia.org/w/index.php?title=Dive_log&oldid=1197447882">dive log</a> downloads getting cut off midstream, to slow transfer speeds.</p>
                     
-                    <p>Bluetooth connectivity wasn't as solid back then as it is today. There were a whole host of problems. I was regularly helping customers troubleshoot their connectivity issues, from faulty Bluetooth USB dongles to driver hiccups to slow transfer speeds. Just before leaving the company, I proposed a way to speed up dive log downloads. My idea was for our dive computer to compress individual dive log snapshots, one by one as it sent them over the air, using what I thought at the time was Quake's delta compression algorithm.</p>
+                    <p>Just before leaving the company, I proposed a way to help mitigate the slow speed problem, specifically for dive log downloads. My idea was for our dive computer to compress individual dive log snapshots, one by one as it sent them over the air, using what I thought at the time was Quake's delta compression algorithm.</p>
 
                     <div class="bitset-table">
                         <figure>

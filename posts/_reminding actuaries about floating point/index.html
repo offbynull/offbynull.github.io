@@ -15,19 +15,73 @@
         <div id="root">
             <div class="App">
                 <div class="post-back">
-                    <a href="../../">← back</a>
+                    <a href="javascript:history.back()">← back</a>
                 </div>
                 <div class="post">
-                    <h1>POST TITLE</h1>
+                    <h1>Things I've tried: Reminding statisticians about floating point</h1>
                     <!-- NOTE: Use sentence case for title (as opposed to title case) and do not end with period (e.g., My post about stuff) -->
                     <div class="post-date">MONTH DAY, YEAR</div>
                     <!-- NOTE: Use full month above, note abbreviation (e.g., September 20, 2026) -->
                      
-                    <p>Opening paragraph.</p>
-                    <h2>Section 1</h2>
-                    <p>Content goes here.</p>
-                    <h2>Section 2</h2>
-                    <p>More content.</p>
+                    <p>I put this deck together back in late 2025, as a challenge to myself to see how simply I could explain floating point numbers. It was intended for two separate audiences. The first is people who know just enough about floating point numbers to use them, but not enough to know about their nuances. The second is people who know about the nuances of floating point numbers, but don't encounter floating point issues often enough to keep those nuances front of mind.</p>
+
+                    <p>That second audience was the motivation for this deck. It was meant to be a refresher for my statistician colleagues on our small actuarial modeling team, after we were hit by an intermittent floating point issue in our CI/CD model compliance pipeline. We had forgotten that numpy / OpenBLAS used multiple threads to vectorize our math, and so under certain conditions that math would run in a different order. When it ran out of order, the rounding errors differed from the rounding errors we expected, resulting in a pipeline failure.</p>
+                    
+                    <p>The hard part about making a deck like this is the assumptions you have to make about the audience. At least for the statisticians and modelers that I worked with, it wasn't appropriate to assume that everyone had the same baseline knowledge. To compensate, the deck starts from first principles. It builds out intuition about digits, numbers, and bases using fingers, animals, circles. It then builds on that intuition by mapping floating point concepts to scientific calculators and moves on to introduce common gotchas through simple examples.</p>
+                        
+                    <p>Where the deck lacks in technical rigor, it attempts to make up for with approachability.</p>
+
+                    <p><img src="floating-point-avif-aa/slide-01.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-02.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-03.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-04.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-05.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-06.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-07.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-08.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-09.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-10.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-11.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-12.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-13.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-14.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-15.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-16.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-17.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-18.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-19.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-20.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-21.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-22.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-23.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-24.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-25.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-26.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-27.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-28.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-29.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-30.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-31.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-32.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-33.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-34.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-35.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-36.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-37.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-38.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-39.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-40.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-41.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-42.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-43.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-44.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-45.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-46.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-47.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-48.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-49.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-50.avif"></p>
+                    <p><img src="floating-point-avif-aa/slide-51.avif"></p>
                 </div>
             </div>
         </div>
