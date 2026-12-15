@@ -22,14 +22,14 @@
                     <!-- NOTE: Use sentence case for title (as opposed to title case) and do not end with period (e.g., My post about stuff) -->
                     <div class="post-date">MONTH DAY, YEAR</div>
                     <!-- NOTE: Use full month above, note abbreviation (e.g., September 20, 2026) -->
-                     
-                    <p>I put this deck together back in late 2025, as a challenge to myself to see how simply I could explain floating point numbers. It was intended for two separate audiences. The first is people who know just enough about floating point numbers to use them, but not enough to know about their nuances. The second is people who know about the nuances of floating point numbers, but don't encounter floating point issues often enough to keep those nuances front of mind.</p>
 
-                    <p>That second audience was the motivation for this deck. It was meant to be a refresher for my statistician colleagues on our small actuarial modeling team, after we were hit by an intermittent floating point issue in our CI/CD model compliance pipeline. We had forgotten that numpy / OpenBLAS used multiple threads to vectorize our math, and so under certain conditions that math would run in a different order. When it ran out of order, the rounding errors differed from the rounding errors we expected, resulting in a pipeline failure.</p>
-                    
-                    <p>The hard part about making a deck like this is the assumptions you have to make about the audience. At least for the statisticians and modelers that I worked with, it wasn't appropriate to assume that everyone had the same baseline knowledge. To compensate, the deck starts from first principles. It builds out intuition about digits, numbers, and bases using fingers, animals, circles. It then builds on that intuition by mapping floating point concepts to scientific calculators and moves on to introduce common gotchas through simple examples.</p>
-                        
-                    <p>Where the deck lacks in technical rigor, it attempts to make up for with approachability.</p>
+                    <p>I put this deck together back in late 2025, as a challenge to myself to see how intuitive I could make an introduction to floating point. The presentation starts from the most basic of first principles. It builds intuition about digits, numbers, and bases using fingers, animals, and circles. It then builds on that intuition by tying floating point to scientific calculators, something the audience is assumed to be familiar with. From there, it goes through examples of common floating point gotchas and ways to avoid them.</p>
+
+                    <p>The tough part about any "de novo" explainer like this is the assumptions you have to make about the audience: technical background, demographics, primary spoken language, etc. At least for this presentation, I assumed an audience of statisticians / modelers at a brokerage, similar to the people I was working with back then. These are people who use floating point day to day, but don't encounter problems often enough to keep its nuances on their radar.</p>
+
+                    <p>The inspiration for this deck came from a bug I encountered while on the actuarial modeling team. Every so often, our CI/CD pipeline would fail because of a tiny but unexpected rounding error in one of our model compliance checks. After some debugging, I found what the problem was. We had assumed NumPy was executing our math serially (as opposed to in parallel) because the GitHub runner was limited to a single core, and so any rounding error would be deterministic. It turned out that wasn't the case.</p>
+
+                    <p>I never ended up presenting the deck to my former teammates. The opportunity never came up. The only person who did glance through it was my wife, a neuroscientist who herself deals with floating point's nuances from time to time.</p>
 
                     <p><img src="floating-point-avif-aa/slide-01.avif"></p>
                     <p><img src="floating-point-avif-aa/slide-02.avif"></p>
