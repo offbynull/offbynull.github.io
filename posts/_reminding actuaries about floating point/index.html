@@ -23,13 +23,9 @@
                     <div class="post-date">MONTH DAY, YEAR</div>
                     <!-- NOTE: Use full month above, note abbreviation (e.g., September 20, 2026) -->
 
-                    <p>I put this deck together back in late 2025, as a challenge to myself to see how intuitive I could make an introduction to floating point. The presentation starts from the most basic of first principles. It builds intuition about digits, numbers, and bases using fingers, animals, and circles. It then builds on that intuition by tying floating point to scientific calculators, something the audience is assumed to be familiar with. From there, it goes through examples of common floating point gotchas and ways to avoid them.</p>
+                    <p>This deck was a challenge to myself to see how intuitive I could make a floating point introduction / refresher. It attempts to build out an understanding of floating point through common everyday concepts. Fingers, circles, and animals are used to explain digits, numbers, and bases. A scientific calculator is used to explain floating point. And, floating point arithmetic and its nuances are explained through the lens of grade school math.</p>
 
-                    <p>The tough part about any "de novo" explainer like this is the assumptions you have to make about the audience: technical background, demographics, primary spoken language, etc. At least for this presentation, I assumed an audience of statisticians / modelers at a brokerage, similar to the people I was working with back then. These are people who use floating point day to day, but don't encounter problems often enough to keep its nuances on their radar.</p>
-
-                    <p>The inspiration for this deck came from a bug I encountered while on the actuarial modeling team. Every so often, our CI/CD pipeline would fail because of a tiny but unexpected rounding error in one of our model compliance checks. After some debugging, I found what the problem was. We had assumed NumPy was executing our math serially (as opposed to in parallel) because the GitHub runner was limited to a single core, and so any rounding error would be deterministic. It turned out that wasn't the case.</p>
-
-                    <p>I never ended up presenting the deck to my former teammates. The opportunity never came up. The only person who did glance through it was my wife, a neuroscientist who herself deals with floating point's nuances from time to time.</p>
+                    <p>I put the deck together back in 2025. My statistician colleagues were in the back of my mind as I was building it out. Our team developed an actuarial model, and there were more than a few times where that model hit a bug due to a floating point oversight. Ultimately, the opportunity never came up to present the deck to them. It ended up being a little too long for our weekly presentation meetings, and in the few times where it would have been useful there were already other presentations queued up.</p>
 
                     <p><img src="floating-point-avif-aa/slide-01.avif"></p>
                     <p><img src="floating-point-avif-aa/slide-02.avif"></p>
