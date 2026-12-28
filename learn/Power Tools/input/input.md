@@ -14,7 +14,7 @@ A circular saw is a hand-held tool that cuts through material by spinning a blad
 
 ![Circular saw](circular_saw.drawio.svg)
 
-This section specifically focuses on the SKIL Circular Saw Model 5280. Most consumer-grade circular saws are structured similarly. 
+The diagram above is for is SKIL's Circular Saw model 5280. Most consumer-grade circular saws are structured similarly. 
 
 * blade_CS - A !!disc!! that mounts onto a circular saw, for cutting into material.
 * safety release - A button that, when held down, allows the trigger to be engaged.
@@ -23,30 +23,110 @@ This section specifically focuses on the SKIL Circular Saw Model 5280. Most cons
 * upper guard - A guard sheathing the top half of the blade_CS. The upper guard is fixed in place.
 * lower guard - A guard sheathing the bottom half of the blade_CS. The lower guard slides into the cavity of the upper guard, either by pushing against the material as the saw moves forward or by pulling back the lower guard lift lever.
 * base plate - Flat surface that the circular saw sits in. The base plate rests on top of the material as it slides over it and cuts.
-* base plate bevel adjustment - A nut within a curved slot, used to adjust the base plate's angle. The blade_CS doesn't change angle along with the base plate, meaning that the blade_CS's angle is relative to the base plate when it rests on top of the material being cut.
-* base plate depth adjustment - A nut within a curve slot, used to adjust the base plate's height. The blade_CS protrudes further down as the base plate is lifted further up, giving deeper cuts.
+* bevel adjustment_CS - A nut within a curved slot, used to adjust the base plate's angle. The blade_CS doesn't change angle along with the base plate, meaning that the blade_CS's angle is relative to the base plate when it rests on top of the material being cut.
+* depth adjustment_CS - A lever and a curve slot, used to adjust how far down the blade_CS protrudes below the base plate. The blade_CS protrudes further down as the base plate is lifted further up, giving deeper cuts.
 * blade_CS wrench - A wrench for loosening and tightening the bolt holding the blade_CS onto the arbor. For some brands, this is an allen key rather than a wrench.
 
 To cut, first hold down the safety lock and then hold down the trigger. The blade_CS will spin as long as the trigger is held down. Push the blade_CS into the material being cut, resting the base plate on top of the material. `{ref} https://www.skil.com/cdn/shop/files/5280-01_Manual.pdf?v=12958488535466198182 p12-p16` `{ref} self`
 
-TODO: ADD NOTE ABOUT DEPTH BEING 1 TOOTH BELOW TO GET A SPLINTER FREE CUT. p16 fig4
+## Bevel Adjustment
 
-## Calibrating Bevel Adjustment
+To adjust the cut angle, ...
+
+1. loosen the nut on the bevel adjustment_CS.
+2. tilt the base plate is to the desired angle.
+3. tighten the nut on the bevel adjustment_CS.
+
+The bevel adjustment_CS's curved slot is marked with common angle offsets. For example, moving to the 0 degree mark means the blade_CS is perpendicular to the base plate (90 degrees). Similarly, moving to the 15 degree mark means the the blade_CS is at 75 degree angle to the base plate.
+
+The base plate typically has markings showing where the kerf will hit at various common angles. On the SKIL model 5280's base plate, there are notches marking ...
+
+* the center of the kerf at a bevel adjustment_CS of 0 degrees.
+* the center of the kerf at a bevel adjustment_CS of 45 degrees.
+
+```{note}
+Angles between 0 and 45 will have the kerf somewhere in between the two markings. Angles past 45 will have the kerf somewhere past the 45 marking. Potential ways of determining where the kerf will hit:
+
+* For circular saws that have a laser (including SKIL's model 5280), the laser will show where the center of the kerf will hit.
+* For circular saws that don't have a laser, a test cut can show where the kerf will hit. Take a piece of scrap wood and mark where the 0 degree center is, do a minor cut at that point, then measure the distance between the center of the cut and the mark.
+```
+
+![Circular saw bevel adjustment](circular_saw_bevel_adjustment.svg)
+
+The true angle of the base plate may become offset from the markings on the bevel adjustment_CS's curved slot. For example, when the bevel adjustment_CS is set to 0 degree mark, it may be that the actual angle between the blade_CS and the bevel_CS is 85 degrees instead of 90 degrees. There's typically a mechanism to correct this drift. For example, on SKIL's model 5280, locate the tab on the opposite side of the curved slot and bend it so that it rests against the base plate at exactly 90 degrees
+
+```{note}
+When adjusting, use something like a speed square to determine the true 90 degree angle between blade_CS and base plate.
+```
+
+![Circular saw bevel adjustment tuning](circular_saw_bevel_adjustment_tuning.svg)
+
+`{ref} https://www.skil.com/cdn/shop/files/5280-01_Manual.pdf?v=12958488535466198182 p16-p17`  `{ref} self`
+
+## Depth Adjustment
+
+To adjust the cut depth, ...
+
+1. pull up on depth adjustment_CS's lever (loosens).
+2. pull the saw up / down relative to the base plate as desired.
+3. pull down on the depth adjustment_CS's lever (tightens).
+
+The depth adjustment_CS's curved slot is marked with common depth offsets. At least on the SKIL model 5280, each marking is around 1 tooth deeper than the actual depth marked. For example, the "3/4 PLY" marking is for 3/4 inch boards (e.g., 3/4 inch plywood), but protrudes the blade_CS 3/4 inch + roughly 1 tooth depth.
+
+Adding an additional 1 tooth worth of depth helps to minimize splintering.
+
+![Circular saw depth adjustment](circular_saw_depth_adjustment.svg)
 
 `{ref} https://www.skil.com/cdn/shop/files/5280-01_Manual.pdf?v=12958488535466198182 p16`
 
 ## Swapping Blades
 
+To swap blades_CS, ...
+
+1. holding down the arbor lock with, loosen the nut against the arbor flange nut's tightening / loosening tool.
+2. remove the nut, arbor flange, and blade_CS.
+3. insert replacement blade_CS.
+4. re-insert arbor flange (beveled side outward).
+5. holding down the arbor lock, re-insert nut and tighten with fingers until seated.
+6. holding down the arbor lock, use the nut's tightening / loosening tool to further tighten by an additional 45 degrees (1/8 turn).
+
+These steps are specifically for the SKIL model 5280. Most consumer-grade circular saws work similarly. For example the 5280, the nut loosening / tightening tool is a wrench stored just on the base plate, just below the depth adjustment_CS's lever. On other saws, the tool might be an allen key stored on the side of the saw.
+
+The step mentioning the addition 45 degree tightening is specific to the 5280, and may or may not be applicable to other circular saws. The 5280's manual specifically mentions a "vari-torque clutch" mechanism to reduce kickback, warning against overtightening:
+
+> This clutching action is provided by the friction of the OUTER WASHER against the BLADE and permits the blade shaft to turn when the blade encounters excessive resistance. When the BLADE STUD is properly tightened (as described in No. 5 of Attaching The Blade), the blade will slip when it encounters excessive resistance, thus reducing saw’s tendency to KICKBACK.
+> One setting may not be sufficient for cutting all materials. If excessive blade slippage occurs, tighten the blade stud a fraction of a turn more (less than 1/8 turn). OVERTIGHTENING THE BLADE STUD NULLIFIES THE EFFECTIVENESS OF THE CLUTCH.
+
+```{note}
+Several steps above mention holding down the arbor lock. The arbor lock must be held down while loosening / tightening the nut, otherwise turning the nut will rotate the blade_CS rather than the nut.
+```
+
 ![Circular saw mounting](circular_saw_mounting.drawio.svg)
 
-vari-torque clutch `{ref} https://www.skil.com/cdn/shop/files/5280-01_Manual.pdf?v=12958488535466198182 p15`
+`{ref} https://www.skil.com/cdn/shop/files/5280-01_Manual.pdf?v=12958488535466198182 p14-p16`
 
 ## Cutting Guides
 
-rip fence
+There are several ways of guiding a circular saw to get straight cuts:
 
-plywood cut guides
+For narrow strips, most base plate's come with a slot at the front for a rip fence. A rip fence is a piece of metal that mounts to the base plate and guides the saw by riding along a straight edge. For example, a rip fence can be used to cut a 6in wide 8ft long strip out of a standard 4ft x 8ft piece of plywood.
 
+For wider strips, a rip fence typically won't extend out far enough. Wider strips can instead be guided by clamping a straight piece of wood to the piece, called a rip board guide. The base plate's edge rides along the edge of the rip board guide as it cuts, keeping the cut straight.
+
+![Circular saw guides](circular_saw_guides.svg)
+
+`{ref} https://www.skil.com/cdn/shop/files/5280-01_Manual.pdf?v=12958488535466198182 p21`
+
+Alternatively, a more intuitive rip board guide can be made using two narrow strips. For example, use a rip fence to cut two strips from a 4ft x 8ft sheet of plywood: 12in wide strip and a 1in wide strip. Glue or fasten the narrower strip onto the wider strip, end-to-end, centered on the ends. Then, ...
+
+1. ride the circular saw against one edge of the narrow board, cutting the wider board.
+2. from the same end, ride the circular saw gainst the other edge of the narrow board, cutting the other side of the wider board.
+
+Each edge should be the exact distance from the base plate's respective edge to the blade_CS, meaning there's no need to do any calculations about where the blade_CS hits vs where the guide touches. The only adjustment that may be needed is a slight nudge to account for the blade's kerf (e.g., move back 1/8th of an inch). `{ref} https://www.youtube.com/watch?v=9an9cAFHdXA` `{ref} https://www.youtube.com/watch?v=BaRBkfCoww8` `{ref} https://www.wwgoa.com/post/shop-made-circular-saw-guide-cheap-easy-and-awesome` `{ref} https://www.woodsmith.com/article/multipurpose-plywood-jig/` `{ref} self`
+
+![Circular saw rip board guide from two pieces of wood - example - source: https://www.woodsmith.com/article/multipurpose-plywood-jig/](circular_saw_guide_from_two_pieces_example.png)
+
+In addition to make guide rip board guides, there are professional tools available that can act as both a guide and a straight track that a circular saw can ride in (e.g., KREG Accu-Cut and KREG Straight Edge Guide XL). `{ref} https://www.kregtool.com/shop/cutting/circular-saw-cutting/straight-edge-guide-xl/KMA4700.html` `{ref} https://www.kregtool.com/shop/cutting/circular-saw-cutting/adaptive-cutting-system-accu-cut/ACCU-CUT.html`
 
 ## Plunge Cuts
 
@@ -58,13 +138,15 @@ In most cases, the blade_CS enters the material by pushing forward from the oute
 
 Once the base plate sits flush on top of the material, push forward as required to complete the cut.
 
+![Circular saw plunge cut](circular_saw_plunge_cut.svg)
+
 `{ref} https://www.skil.com/cdn/shop/files/5280-01_Manual.pdf?v=12958488535466198182 p20`
 
 # Terminology
 
 * `{bm} circular saw` - A hand-held tool that cuts through material by spinning a blade_CS mounted to its arbor. At least one hand is used to control the saw, pushing it as it cuts through the material. `{ref} https://en.wikipedia.org/w/index.php?title=Circular_saw&oldid=1381143804`
 
-* `{bm} circular saw blade` `{bm} /(blade|disc)_CS/i` - A !!disc!! that mounts onto a circular saw, for cutting into material. `{self}`
+* `{bm} circular saw blade` `{bm} /(blades?|discs?)_CS/i` - A !!disc!! that mounts onto a circular saw, for cutting into material. `{self}`
 
 * `{bm} arbor` `{bm} /(shaft)_CS/i` - A !!shaft!! which something that rotates mounts to (e.g., a circular saw blade).
 
@@ -91,13 +173,29 @@ Once the base plate sits flush on top of the material, push forward as required 
   * Tilted on the horizontal axis to control the angle of the cut (e.g., blade_CS cuts in at 90 degrees against to the surface vs 45 degrees against the surface).
   * Shifted on the vertical axis to control the cutting depth (e.g., lowering the base plate 2cm means there's 2cm less of the blade_CS is protruding out of the bottom plate). `{ref} https://www.skil.com/cdn/shop/files/5280-01_Manual.pdf?v=12958488535466198182 p16-p18` `{ref} self`
 
+* `{bm} bevel adjustment/(bevel adjustment)_CS/i` - A nut within a curved slot, used to adjust the base plate's angle.
+
+* `{bm} depth adjustment/(depth adjustment)_CS/i` - A lever and a curve slot, used to adjust how far down the blade_CS protrudes below the base plate.
+
+* `{bm} rip cut` - TODO
+
+* `{bm} cross cut` - TODO
+
 `{bm-error} Did you mean to add _CS here? If not, wrap in !!/(shaft)/i`
 
 `{bm-error} Did you mean to add _CS here? If not, wrap in !!/(foot|shoe)/i`
 
 `{bm-error} Did you mean to add _CS here? If not, wrap in !!/(lift lever)/i`
 
-`{bm-error} Did you mean to add _CS here? If not, wrap in !!/(blade|disc)/i`
+`{bm-error} Did you mean to add _CS here? If not, wrap in !!/(blades?|discs?)/i`
+
+`{bm-error} Did you mean to add _CS here? If not, wrap in !!/(bevel adjustment)/i`
+`{bm-error} Did you add _CS to the wrong word? If not, wrap in !!/(bevel_CS adjustment)/i`
+`{bm-error} Did you add _CS to the wrong word? If not, wrap in !!/(bevel_CS adjustment_CS)/i`
+
+`{bm-error} Did you mean to add _CS here? If not, wrap in !!/(depth adjustment)/i`
+`{bm-error} Did you add _CS to the wrong word? If not, wrap in !!/(depth_CS adjustment)/i`
+`{bm-error} Did you add _CS to the wrong word? If not, wrap in !!/(depth_CS adjustment_CS)/i`
 
 `{bm-ignore} !!([\w\-'\s]+?)!!/i`
 
