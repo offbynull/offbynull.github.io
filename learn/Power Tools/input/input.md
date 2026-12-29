@@ -14,7 +14,7 @@ A circular saw is a hand-held tool that cuts through material by spinning a blad
 
 ![Circular saw](circular_saw.drawio.svg)
 
-The diagram above is for is SKIL's Circular Saw model 5280. Most consumer-grade circular saws are structured similarly. 
+The diagram above is for is SKIL's Circular Saw model 5280-01. Most consumer-grade circular saws are structured similarly. 
 
 * blade_CS - A !!disc!! that mounts onto a circular saw, for cutting into material.
 * safety release - A button that, when held down, allows the trigger to be engaged.
@@ -39,7 +39,7 @@ To adjust the cut angle, ...
 
 The bevel adjustment_CS's curved slot is marked with common angle offsets. For example, moving to the 0 degree mark means the blade_CS is perpendicular to the base plate (90 degrees). Similarly, moving to the 15 degree mark means the the blade_CS is at 75 degree angle to the base plate.
 
-The base plate typically has markings showing where the kerf will hit at various common angles. On the SKIL model 5280's base plate, there are notches marking ...
+The base plate typically has markings showing where the kerf will hit at various common angles. On the SKIL model 5280-01's base plate, there are notches marking ...
 
 * the center of the kerf at a bevel adjustment_CS of 0 degrees.
 * the center of the kerf at a bevel adjustment_CS of 45 degrees.
@@ -47,13 +47,13 @@ The base plate typically has markings showing where the kerf will hit at various
 ```{note}
 Angles between 0 and 45 will have the kerf somewhere in between the two markings. Angles past 45 will have the kerf somewhere past the 45 marking. Potential ways of determining where the kerf will hit:
 
-* For circular saws that have a laser (including SKIL's model 5280), the laser will show where the center of the kerf will hit.
+* For circular saws that have a laser (including SKIL's model 5280-01), the laser will show where the center of the kerf will hit.
 * For circular saws that don't have a laser, a test cut can show where the kerf will hit. Take a piece of scrap wood and mark where the 0 degree center is, do a minor cut at that point, then measure the distance between the center of the cut and the mark.
 ```
 
 ![Circular saw bevel adjustment](circular_saw_bevel_adjustment.svg)
 
-The true angle of the base plate may become offset from the markings on the bevel adjustment_CS's curved slot. For example, when the bevel adjustment_CS is set to 0 degree mark, it may be that the actual angle between the blade_CS and the bevel_CS is 85 degrees instead of 90 degrees. There's typically a mechanism to correct this drift. For example, on SKIL's model 5280, locate the tab on the opposite side of the curved slot and bend it so that it rests against the base plate at exactly 90 degrees
+The true angle of the base plate may become offset from the markings on the bevel adjustment_CS's curved slot. For example, when the bevel adjustment_CS is set to 0 degree mark, it may be that the actual angle between the blade_CS and the bevel_CS is 85 degrees instead of 90 degrees. There's typically a mechanism to correct this drift. For example, on SKIL's model 5280-01, locate the tab on the opposite side of the curved slot and bend it so that it rests against the base plate at exactly 90 degrees
 
 ```{note}
 When adjusting, use something like a speed square to determine the true 90 degree angle between blade_CS and base plate.
@@ -71,7 +71,7 @@ To adjust the cut depth, ...
 2. pull the saw up / down relative to the base plate as desired.
 3. pull down on the depth adjustment_CS's lever (tightens).
 
-The depth adjustment_CS's curved slot is marked with common depth offsets. At least on the SKIL model 5280, each marking is around 1 tooth deeper than the actual depth marked. For example, the "3/4 PLY" marking is for 3/4 inch boards (e.g., 3/4 inch plywood), but protrudes the blade_CS 3/4 inch + roughly 1 tooth depth.
+The depth adjustment_CS's curved slot is marked with common depth offsets. At least on the SKIL model 5280-01, each marking is around 1 tooth deeper than the actual depth marked. For example, the "3/4 PLY" marking is for 3/4 inch boards (e.g., 3/4 inch plywood), but protrudes the blade_CS 3/4 inch + roughly 1 tooth depth.
 
 Adding an additional 1 tooth worth of depth helps to minimize splintering.
 
@@ -90,9 +90,9 @@ To swap blades_CS, ...
 5. holding down the arbor lock, re-insert nut and tighten with fingers until seated.
 6. holding down the arbor lock, use the nut's tightening / loosening tool to further tighten by an additional 45 degrees (1/8 turn).
 
-These steps are specifically for the SKIL model 5280. Most consumer-grade circular saws work similarly. For example the 5280, the nut loosening / tightening tool is a wrench stored just on the base plate, just below the depth adjustment_CS's lever. On other saws, the tool might be an allen key stored on the side of the saw.
+These steps are specifically for the SKIL model 5280-01. Most consumer-grade circular saws work similarly. For example the 5280-01, the nut loosening / tightening tool is a wrench stored just on the base plate, just below the depth adjustment_CS's lever. On other saws, the tool might be an allen key stored on the side of the saw.
 
-The step mentioning the addition 45 degree tightening is specific to the 5280, and may or may not be applicable to other circular saws. The 5280's manual specifically mentions a "vari-torque clutch" mechanism to reduce kickback, warning against overtightening:
+The step mentioning the addition 45 degree tightening is specific to the 5280-01, and may or may not be applicable to other circular saws. The 5280-01's manual specifically mentions a "vari-torque clutch" mechanism to reduce kickback, warning against overtightening:
 
 > This clutching action is provided by the friction of the OUTER WASHER against the BLADE and permits the blade shaft to turn when the blade encounters excessive resistance. When the BLADE STUD is properly tightened (as described in No. 5 of Attaching The Blade), the blade will slip when it encounters excessive resistance, thus reducing saw’s tendency to KICKBACK.
 > One setting may not be sufficient for cutting all materials. If excessive blade slippage occurs, tighten the blade stud a fraction of a turn more (less than 1/8 turn). OVERTIGHTENING THE BLADE STUD NULLIFIES THE EFFECTIVENESS OF THE CLUTCH.
@@ -142,6 +142,20 @@ Once the base plate sits flush on top of the material, push forward as required 
 
 `{ref} https://www.skil.com/cdn/shop/files/5280-01_Manual.pdf?v=12958488535466198182 p20`
 
+## Maintenance
+
+Unless it's brushless, a circular saw will eventually need carbon brush replacements. The black block on the carbon brush is carbon, and is intended to wear down as the tool gets used. It should be replaced when it's roughly half of its original length. If it reduces further down, it will eventually lead to motor problems (e.g., difficulty starting, reduced or fluctuating power, sparking through vents).  `https://www.partsformachines.com/blog/carbon-brushes-when-to-change-them-and-how-to-match-a-set`
+
+On the SKIL 5280-01, the carbon brushes are located on the outer end of housing.
+
+![Circular saw parts](circular_saw_parts.svg)
+
+`{ref} https://www.skil.com/cdn/shop/files/5280-01_Manual.pdf?v=12958488535466198182 p20` `{ref} https://www.skil.com/cdn/shop/files/5280-01_SKIL_CIRCULAR-SAW_VERSION-A.pdf?v=14635668893968391755`
+
+```{note}
+The manual for SKIL 5280-01 looks like it just lists general purpose tool maintenance advice. It has a section on gear lubrication, carbon brush replacements, bearings, cleaning, and blade_CS care. However, the [parts diagram](https://www.skil.com/cdn/shop/files/5280-01_SKIL_CIRCULAR-SAW_VERSION-A.pdf?v=14635668893968391755) doesn't list any bearings or gears. All it shows is where the carbon brushes go.
+```
+
 # Terminology
 
 * `{bm} circular saw` - A hand-held tool that cuts through material by spinning a blade_CS mounted to its arbor. At least one hand is used to control the saw, pushing it as it cuts through the material. `{ref} https://en.wikipedia.org/w/index.php?title=Circular_saw&oldid=1381143804`
@@ -173,13 +187,29 @@ Once the base plate sits flush on top of the material, push forward as required 
   * Tilted on the horizontal axis to control the angle of the cut (e.g., blade_CS cuts in at 90 degrees against to the surface vs 45 degrees against the surface).
   * Shifted on the vertical axis to control the cutting depth (e.g., lowering the base plate 2cm means there's 2cm less of the blade_CS is protruding out of the bottom plate). `{ref} https://www.skil.com/cdn/shop/files/5280-01_Manual.pdf?v=12958488535466198182 p16-p18` `{ref} self`
 
-* `{bm} bevel adjustment/(bevel adjustment)_CS/i` - A nut within a curved slot, used to adjust the base plate's angle.
+* `{bm} bevel adjustment/(bevel adjustment)_CS/i` - A nut / lever within a curved slot, used to adjust the base plate's angle.
 
-* `{bm} depth adjustment/(depth adjustment)_CS/i` - A lever and a curve slot, used to adjust how far down the blade_CS protrudes below the base plate.
+* `{bm} depth adjustment/(depth adjustment)_CS/i` - A nut / lever within a curve slot, used to adjust how far down the blade_CS protrudes below the base plate.
 
-* `{bm} rip cut` - TODO
+* `{bm} carbon brush` - A sliding electrical contact between stationary and rotating parts. Carbon brushes are used when attaching a wire isn't feasible. For example, a carbon brush maintains contact between the parts by sliding as the rotating part spins, whereas a fixed wire would twist and eventually break. `{ref} https://www.mersen.com/en/products/carbon-brushes-range` `{ref} https://www.repcoinc.com/about/blog/what-is-a-carbon-brush-bd.html`
 
-* `{bm} cross cut` - TODO
+  `{bm-error} Did you mean carbon brush? If not, wrap in !!/(brush)/i`
+
+* `{bm} grain` - Direction in which the fibers of the wood are running. `{ref} https://lod.nal.usda.gov/nalt/en/page/40119?clang=en` Broadly, the fibers follow the direction of outward growth. For example, if the trunk goes straight up, so will the grain. If the trunk wobbles, the grain matches that wobble. If a branch dips down and then back up in a V shape, the grain matches that shape.
+
+  Wood has more strength along the grain than across it. For example, the grain of the 2x4 runs end-to-end length-wise. It's tougher to snap that 2x4 in half than it is to tear it from one of its length-wise ends. The fibers are elongated, and so the end-to-end grain means more protection against snapping in half. `{ref} https://www.popularwoodworking.com/article/the_way_wood_works` `{ref} spec`
+
+* `{bm} rip cut` - Cutting a piece of lumber in the same direction as the grain. `{ref} https://sawsonskates.com/workshop-words-rip-cut-vs-cross-cut/`
+
+  ```{note}
+  Most rectangular pieces of lumber are structured such that the grain runs up one of the ends.
+  ```
+
+* `{bm} cross cut` - Cutting a piece of lumber perpendicular to the grain.  `{ref} https://sawsonskates.com/workshop-words-rip-cut-vs-cross-cut/`
+
+  ```{note}
+  Most rectangular pieces of lumber are structured such that the grain runs up one of the ends.
+  ```
 
 `{bm-error} Did you mean to add _CS here? If not, wrap in !!/(shaft)/i`
 
